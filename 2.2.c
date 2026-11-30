@@ -1,4 +1,3 @@
-
 #include <stdio.h>
 #include <stdlib.h>
 #include <math.h>
@@ -18,10 +17,11 @@ double getFunction(const double x, const double a);
 double getValue();
 
 /**
- * @brief Проверяет, что значение положительное
- * @param value значение проверяемой переменной
+ * @brief Проверяет область определения функции
+ * @param x введенное значение
+ * @param a константа
  */
-void checkValue(const double value);
+void checkDomain(const double x, const double a);
 
 /**
  * @brief Точка входа в программу
@@ -34,7 +34,7 @@ int main(void)
     printf("Введите значение x: ");
 
     double x = getValue();
-    checkValue(x);
+    checkDomain(x, a);
 
     printf("Значение функции y = %.4lf\n",
            getFunction(x, a));
@@ -67,11 +67,11 @@ double getValue()
     return value;
 }
 
-void checkValue(const double value)
+void checkDomain(const double x, const double a)
 {
-    if (value <= 0)
+    if (a * x <= 0)
     {
-        printf("Value have to be positive\n");
+        printf("Error: x does not belong to the domain\n");
         abort();
     }
 }
