@@ -2,14 +2,23 @@
 #include <stdlib.h>
 
 /**
+ * @brief Перечислимый тип для выбора действия
+ */
+enum Choice
+{
+    DAY = 1,
+    MONTH = 2
+};
+
+/**
  * @brief Считывает значение с клавиатуры с проверкой ввода
- * @return введенное значение
+ * @return считанное значение
  */
 int getValue();
 
 /**
  * @brief Проверяет правильность введенного значения
- * @param value введенное значение
+ * @param value значение переменной
  * @param max максимальное допустимое значение
  */
 void checkValue(const int value, const int max);
@@ -37,17 +46,17 @@ int main(void)
     printf("2 - Месяц\n");
     printf("Ваш выбор: ");
 
-    int choice = getValue();
+    enum Choice choice = getValue();
     checkValue(choice, 2);
 
-    if (choice == 1)
+    if (choice == DAY)
     {
         printf("Введите номер дня недели (1-7): ");
         int day = getValue();
         checkValue(day, 7);
         printDay(day);
     }
-    else if (choice == 2)
+    else if (choice == MONTH)
     {
         printf("Введите номер месяца (1-12): ");
         int month = getValue();
@@ -82,84 +91,88 @@ void checkValue(const int value, const int max)
 
 void printDay(const int day)
 {
-    if (day == 1)
+    switch (day)
     {
-        printf("Понедельник\n");
-    }
-    else if (day == 2)
-    {
-        printf("Вторник\n");
-    }
-    else if (day == 3)
-    {
-        printf("Среда\n");
-    }
-    else if (day == 4)
-    {
-        printf("Четверг\n");
-    }
-    else if (day == 5)
-    {
-        printf("Пятница\n");
-    }
-    else if (day == 6)
-    {
-        printf("Суббота\n");
-    }
-    else if (day == 7)
-    {
-        printf("Воскресенье\n");
+        case 1:
+            printf("Понедельник\n");
+            break;
+
+        case 2:
+            printf("Вторник\n");
+            break;
+
+        case 3:
+            printf("Среда\n");
+            break;
+
+        case 4:
+            printf("Четверг\n");
+            break;
+
+        case 5:
+            printf("Пятница\n");
+            break;
+
+        case 6:
+            printf("Суббота\n");
+            break;
+
+        case 7:
+            printf("Воскресенье\n");
+            break;
     }
 }
 
 void printMonth(const int month)
 {
-    if (month == 1)
+    switch (month)
     {
-        printf("Январь\n");
-    }
-    else if (month == 2)
-    {
-        printf("Февраль\n");
-    }
-    else if (month == 3)
-    {
-        printf("Март\n");
-    }
-    else if (month == 4)
-    {
-        printf("Апрель\n");
-    }
-    else if (month == 5)
-    {
-        printf("Май\n");
-    }
-    else if (month == 6)
-    {
-        printf("Июнь\n");
-    }
-    else if (month == 7)
-    {
-        printf("Июль\n");
-    }
-    else if (month == 8)
-    {
-        printf("Август\n");
-    }
-    else if (month == 9)
-    {
-        printf("Сентябрь\n");
-    }
-    else if (month == 10)
-    {
-        printf("Октябрь\n");
-    }
-    else if (month == 11)
-    {
-        printf("Ноябрь\n");
-    }
-    else if (month == 12)
-    {
-        printf("Декабрь\n");
+        case 1:
+            printf("Январь\n");
+            break;
+
+        case 2:
+            printf("Февраль\n");
+            break;
+
+        case 3:
+            printf("Март\n");
+            break;
+
+        case 4:
+            printf("Апрель\n");
+            break;
+
+        case 5:
+            printf("Май\n");
+            break;
+
+        case 6:
+            printf("Июнь\n");
+            break;
+
+        case 7:
+            printf("Июль\n");
+            break;
+
+        case 8:
+            printf("Август\n");
+            break;
+
+        case 9:
+            printf("Сентябрь\n");
+            break;
+
+        case 10:
+            printf("Октябрь\n");
+            break;
+
+        case 11:
+            printf("Ноябрь\n");
+            break;
+
+        case 12:
+            printf("Декабрь\n");
+            break;
     }
 }
